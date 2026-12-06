@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--APP_BRIDGE-->
+<title>Équipe</title>
+<meta name="theme-color" content="#111113">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="cote">
+    <div class="cote-haut">
+      <button class="rond" id="b-chercher" title="Rechercher (⌘K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></button>
+      <button class="rond" id="b-nouveau" hidden title="Nouvel agent"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+    <div id="principal"></div>
+    <nav id="liste"></nav>
+    <div class="cote-bas">
+      <button class="moi" id="b-moi" title="Boutique"><span class="pastille-moi">◆</span><span id="nom-boutique">Boutique</span></button>
+      <button class="rond" id="b-routines" title="Routines"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/></svg></button>
+      <div id="menu-compte" hidden>
+        <button data-menu="usage" hidden><svg viewBox="0 0 24 24"><path d="M5 17a8 8 0 1 1 14 0"/><path d="M12 13l3.5-4"/></svg><span>Forfait Claude Max</span><em id="m-usage"></em><svg viewBox="0 0 24 24" class="chevron"><path d="M10 7l5 5-5 5"/></svg></button>
+        <button data-menu="mobile" hidden><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg><span>Ouvrir sur le téléphone</span></button>
+        <button data-menu="routines"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Routines</span></button>
+        <button data-menu="signets"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span>Signets</span></button>
+        <button data-menu="parametres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg><span>Paramètres</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="conv">
+    <button id="entete" title="Réglages du bot"></button>
+    <button id="epingles" hidden></button>
+    <div id="fil"><div id="messages"></div></div>
+    <form id="saisie" autocomplete="off">
+      <div id="reponse-a" hidden></div>
+      <div id="suggestions" hidden></div>
+      <div class="barre">
+        <button type="button" class="rond petit" id="b-joindre" hidden title="Joindre un fichier"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <input type="file" id="fichier" multiple hidden>
+        <div id="pieces"></div>
+        <textarea id="texte" rows="1" placeholder="Envoyer un message"></textarea>
+        <button type="submit" class="envoi" id="b-envoyer" title="Envoyer"><svg viewBox="0 0 24 24" class="i-envoi"><path d="M12 19V5M6 11l6-6 6 6"/></svg><svg viewBox="0 0 24 24" class="i-fleche"><path d="M12 19V5M6 11l6-6 6 6"/></svg><svg viewBox="0 0 24 24" class="i-stop"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
+      </div>
+    </form>
+    <aside id="panneau-fil" hidden>
+      <div class="fil-tete"><span>Fil</span><button class="rond petit" id="fermer-fil" title="Fermer le fil (Échap)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div id="fil-corps"><div id="fil-messages"></div></div>
+      <form id="saisie-fil" autocomplete="off"><div class="barre"><textarea id="texte-fil" rows="1" placeholder="Répondre dans le fil"></textarea>
+        <button type="submit" class="envoi texte" title="Envoyer"><svg viewBox="0 0 24 24" class="i-fleche" style="display:block"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></form>
+    </aside>
+  </main>
+</div>
+
+<div id="voile" hidden></div>
+<div id="modale" hidden></div>
+<div id="visionneuse" hidden></div>
+<div id="toast" hidden></div>
+
+<script src="personnages.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

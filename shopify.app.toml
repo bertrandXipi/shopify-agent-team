@@ -1,0 +1,26 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "YOUR_APP_CLIENT_ID"
+name = "Équipe e-commerce"
+application_url = "https://example.com"
+embedded = true
+
+[webhooks]
+api_version = "2027-01"
+
+  # orders/create (event triggers for Margot / Rose) needs protected customer data access first:
+  # once granted in the Dev Dashboard, put back:
+  # [[webhooks.subscriptions]]
+  # topics = [ "orders/create" ]
+  # uri = "/webhooks"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_analytics,read_content,read_customers,read_discounts,read_draft_orders,read_files,read_fulfillments,read_inventory,read_legal_policies,read_locales,read_locations,read_markets,read_merchant_managed_fulfillment_orders,read_metaobject_definitions,read_metaobjects,read_online_store_navigation,read_online_store_pages,read_order_edits,read_orders,read_price_rules,read_products,read_publications,read_reports,read_returns,read_shipping,read_themes,read_translations,write_content,write_customers,write_discounts,write_draft_orders,write_files,write_fulfillments,write_inventory,write_legal_policies,write_locales,write_locations,write_markets,write_merchant_managed_fulfillment_orders,write_metaobject_definitions,write_metaobjects,write_online_store_navigation,write_online_store_pages,write_order_edits,write_orders,write_price_rules,write_products,write_publications,write_returns,write_shipping,write_themes,write_translations"
+
+[auth]
+redirect_urls = [ "https://example.com/api/auth" ]
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = true

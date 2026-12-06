@@ -1,0 +1,15 @@
+{
+  "name": "claudebot",
+  "short_name": "claudebot",
+  "description": "Tes bots, sur ton forfait Claude Max",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111113",
+  "theme_color": "#111113",
+  "lang": "fr",
+  "icons": [
+    {"src": "/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

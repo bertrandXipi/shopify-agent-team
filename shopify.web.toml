@@ -1,0 +1,6 @@
+name = "equipe"
+roles = ["frontend", "backend"]
+webhooks_path = "/webhooks"
+
+[commands]
+dev = "python3 serveur.py"
